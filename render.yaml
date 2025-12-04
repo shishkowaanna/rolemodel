@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: telegram-role-bot
+    runtime: python
+    plan: free
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: PUBLIC_URL
+        sync: false
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app"
